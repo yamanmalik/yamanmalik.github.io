@@ -293,7 +293,6 @@
 /* ---------- Experience ---------- */
 #experience h2,
 #skills h2,
-#travel h2,
 #contact h2 {
   font-size: clamp(2rem, 4vw, 2.75rem);
   margin: 0.35rem 0 2.5rem;
@@ -456,10 +455,84 @@
   color: var(--cream);
 }
 
+/* ---------- Page transitions ---------- */
+body {
+  animation: page-enter 0.6s ease backwards;
+}
+
+body.page-leave {
+  animation: page-leave 0.45s ease forwards;
+}
+
+@keyframes page-enter {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes page-leave {
+  to {
+    opacity: 0;
+    transform: scale(1.02);
+    filter: blur(6px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  body.page-leave {
+    animation: none;
+  }
+}
+
+.nav__links a.is-active {
+  color: var(--coral-soft);
+}
+
 /* ---------- Travel ---------- */
+.travel {
+  position: relative;
+  padding: 7.5rem 1.5rem 4rem;
+  background: radial-gradient(circle at 50% 0%, rgba(42, 21, 71, 0.9), transparent 60%);
+}
+
+.travel__hero {
+  text-align: center;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.travel__hero > * {
+  opacity: 0;
+  animation: rise-in 0.9s ease forwards;
+}
+
+.travel__hero h1 {
+  font-size: clamp(1.5rem, 3.2vw, 2.1rem);
+  margin: 0.6rem 0 0.8rem;
+  animation-delay: 0.25s;
+}
+
+.travel__hero p:not(.eyebrow) {
+  font-size: 0.98rem;
+  margin: 0;
+  animation-delay: 0.5s;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .globe {
   position: relative;
-  margin: 0 auto 2.5rem;
+  margin: 0.5rem auto 2.5rem;
   max-width: 640px;
 }
 

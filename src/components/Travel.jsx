@@ -69,12 +69,18 @@ export default function Travel() {
   const pct = Math.round((COUNTRIES.length / WORLD_TOTAL) * 100)
 
   return (
-    <section id="travel">
+    <main id="travel" className="travel">
       <div className="wrap">
-        <p className="eyebrow">Passport</p>
-        <h2>Travel</h2>
+        <header className="travel__hero">
+          <p className="eyebrow">Travel</p>
+          <h1>To travel is to live.</h1>
+          <p>
+            I love experiencing new places and cultures on our beautiful planet. Check out the globe below to see
+            all the countries I have had the privilege of experiencing.
+          </p>
+        </header>
 
-        <TravelGlobe places={PLACES} onSelect={setSelected} />
+        <TravelGlobe places={PLACES} onSelect={setSelected} intro />
 
         <div className="reveal" ref={ref}>
           <div className="travel__totals">
@@ -113,6 +119,6 @@ export default function Travel() {
       </div>
 
       {selected && <Gallery place={selected} onClose={close} />}
-    </section>
+    </main>
   )
 }

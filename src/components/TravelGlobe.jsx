@@ -7,7 +7,7 @@ const BORDER = 'rgba(244, 236, 223, 0.28)'
 const OCEAN = '#1d1233'
 
 // Spinning, draggable globe. Countries in `places` are filled; clicking one calls onSelect.
-export default function TravelGlobe({ places, onSelect }) {
+export default function TravelGlobe({ places, onSelect, intro = false }) {
   const mountRef = useRef(null)
   const onSelectRef = useRef(onSelect)
   const [ready, setReady] = useState(false)
@@ -61,7 +61,7 @@ export default function TravelGlobe({ places, onSelect }) {
         .pointRadius(0.45)
         .pointLabel((p) => `<div class="globe-tip">${p.name}</div>`)
         .onPointClick((p) => onSelectRef.current(p))
-        .pointOfView({ lat: 38, lng: -20, altitude: 1.75 })
+        .pointOfView({ lat: 38, lng: -20, altitude: intro ? 4.5 : 1.75 })
 
       globe.globeMaterial().color.set(OCEAN)
       globe.renderer().setPixelRatio(Math.min(window.devicePixelRatio, 2))
@@ -69,6 +69,17 @@ export default function TravelGlobe({ places, onSelect }) {
       const controls = globe.controls()
       controls.autoRotate = true
       controls.autoRotateSpeed = 0.6
+      if (intro) {
+        // Arrive with a fast spin that eases down to a slow drift.
+        globe.pointOfView({ lat: 30, altitude: 1.75 }, 2200)
+        const t0 = performance.now()
+        const ease = (now) => {
+          const k = Math.min((now - t0) / 2600, 1)
+          if (controls.autoRotate) controls.autoRotateSpeed = 0.6 + 14 * (1 - k) ** 3
+          if (k < 1 && !cancelled) requestAnimationFrame(ease)
+        }
+        requestAnimationFrame(ease)
+      }
       controls.enableZoom = false
       controls.enablePan = false
       controls.addEventListener('start', () => {
@@ -109,7 +120,7 @@ export default function TravelGlobe({ places, onSelect }) {
       globe?._destructor?.()
       el.innerHTML = ''
     }
-  }, [places])
+  }, [places, intro])
 
   return (
     <div className={`globe ${ready ? 'globe--ready' : ''}`}>
